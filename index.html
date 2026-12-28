@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07060a">
+  <title>GridSync progress</title>
+  <meta name="description" content="Progress page for GridSync, a final year project that warns about power line problems one day ahead.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav class="glass" aria-label="Page sections">
+    <a href="#now">Now</a>
+    <a href="#research">Research</a>
+    <a href="#journey">Journey</a>
+    <a href="#features">Features</a>
+    <a href="#diary-section">Diary</a>
+  </nav>
+
+  <header class="hero">
+    <div class="wrap hero-text">
+      <p class="kind">GridSync, a final year research project</p>
+      <h1>See tomorrow's power problems today</h1>
+      <p class="lead">Predicting solar power and electricity use one day ahead, to warn when power lines may have a problem.</p>
+      <a class="main-button" href="#journey">See my progress</a>
+    </div>
+
+    <div class="place">
+      <canvas id="neighbourhood" role="img" aria-label="A 3D neighbourhood with solar homes connected by a power line to the local grid"></canvas>
+      <p class="tag" id="panel-label">Solar homes</p>
+      <p class="tag" id="line-label">Power line</p>
+      <p class="tag" id="grid-label">Local grid</p>
+    </div>
+
+    <div class="wrap story-wrap">
+      <div class="glass story" id="story">
+        <div class="story-top">
+          <p class="clock" id="clock">12:30</p>
+          <p class="status" id="status"></p>
+        </div>
+        <div class="meters">
+          <p>Solar power <b id="solar-now"></b><span class="meter solar"><i id="solar-bar"></i></span></p>
+          <p>Homes use <b id="demand-now"></b><span class="meter"><i id="demand-bar"></i></span></p>
+        </div>
+        <div class="controls">
+          <button id="play" type="button">Pause</button>
+          <label for="hour">Time of day</label>
+          <input id="hour" type="range" min="5" max="23" step="0.05" value="11.5">
+        </div>
+        <p class="note">Example day, not real results. Drag the time to see when a problem happens.</p>
+      </div>
+
+      <h2>How GridSync helps</h2>
+      <ol class="how">
+        <li class="glass"><h3>Learn from the past</h3><p>Study past solar power, electricity use and weather from 25 homes.</p></li>
+        <li class="glass"><h3>Predict tomorrow</h3><p>Use machine learning to predict solar power and electricity use every 15 minutes.</p></li>
+        <li class="glass"><h3>Warn early</h3><p>Test the prediction on a virtual power line and warn if power may flow backwards or voltage may be unsafe.</p></li>
+      </ol>
+
+      <h2>Where the project is now</h2>
+      <dl class="figures glass">
+        <div><dt>Steps done</dt><dd id="steps-done">–</dd></div>
+        <div><dt id="deadline-label">Time left</dt><dd id="time-left">–</dd></div>
+        <div><dt>Started</dt><dd id="started">–</dd></div>
+      </dl>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="glass now" id="now">
+      <div>
+        <h2>Working on now</h2>
+        <p class="now-name" id="now-name"></p>
+        <p class="next">Next: <span id="next-name"></span></p>
+      </div>
+      <div class="what-why" id="now-details"></div>
+    </section>
+
+    <section id="research">
+      <h2>The research</h2>
+      <div class="glass research">
+        <div class="gap">
+          <h3>Research gap</h3>
+          <p id="gap"></p>
+        </div>
+        <div>
+          <h3>Problem</h3>
+          <p id="problem"></p>
+        </div>
+        <div>
+          <h3>Aim</h3>
+          <p id="aim"></p>
+        </div>
+        <div class="wide">
+          <h3>Research questions</h3>
+          <ol id="questions"></ol>
+        </div>
+        <div class="wide">
+          <h3>What key papers did, and what is missing</h3>
+          <ul id="papers"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="journey">
+      <h2>The journey</h2>
+      <p class="intro">Tap a stage to see each step, what it is and why it matters.</p>
+      <div class="glass" id="stages"></div>
+    </section>
+
+    <section id="features">
+      <h2>Prototype features</h2>
+      <div class="filters glass" id="filters" role="group" aria-label="Show features by status"></div>
+      <ul class="glass" id="feature-list"></ul>
+    </section>
+
+    <section id="diary-section">
+      <h2>Project diary</h2>
+      <ol class="diary glass" id="diary"></ol>
+    </section>
+  </main>
+
+  <footer class="wrap">Last updated <span id="updated"></span></footer>
+
+  <script src="progress.js"></script>
+  <script src="script.js"></script>
+  <script src="three.min.js"></script>
+  <script src="scene.js"></script>
+</body>
+</html>
